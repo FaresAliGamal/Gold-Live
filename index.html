@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf--8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gold Live - أسعار الذهب</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // Configure Tailwind to use the 'class' strategy for dark mode.
+      // This makes the in-app toggle the sole source of truth.
+      tailwind.config = {
+        darkMode: 'class'
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <script>
+      // On page load or when changing themes, best to add inline in `head` to avoid FOUC.
+      // This script now ONLY checks localStorage, making the in-app toggle the sole source of truth.
+      if (localStorage.theme === 'dark') {
+        document.documentElement.classList.add('dark')
+      } else {
+        document.documentElement.classList.remove('dark')
+      }
+    </script>
+    <style>
+      body {
+        font-family: 'Cairo', sans-serif;
+        /* Default light theme styles */
+        background-color: #f1f5f9; /* slate-100 */
+        background-image: radial-gradient(circle at 50% 0%, rgba(45, 55, 72, 0.05), transparent 50%);
+        background-attachment: fixed;
+        transition: background-color 0.3s ease;
+      }
+      /* Dark theme styles */
+      .dark body {
+        background-color: #09090b; /* zinc-950 */
+      }
+      @keyframes flash-green-shadow {
+        0%, 100% { text-shadow: none; }
+        50% { text-shadow: 0 0 10px #4ade80, 0 0 20px #4ade80; }
+      }
+      @keyframes flash-red-shadow {
+        0%, 100% { text-shadow: none; }
+        50% { text-shadow: 0 0 10px #f87171, 0 0 20px #f87171; }
+      }
+      .price-up {
+        animation: flash-green-shadow 1.5s ease-in-out;
+      }
+      .price-down {
+        animation: flash-red-shadow 1.5s ease-in-out;
+      }
+      @keyframes fadeInContent {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in-content {
+        animation: fadeInContent 0.4s ease-in-out;
+      }
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+       /* Light mode thumb */
+      ::-webkit-scrollbar-thumb {
+        background: #94a3b8; /* slate-400 */
+        border-radius: 3px;
+        transition: background 0.2s ease-in-out;
+      }
+      /* Dark mode thumb */
+      .dark ::-webkit-scrollbar-thumb {
+        background: #27272a; /* zinc-800 */
+      }
+      .dark ::-webkit-scrollbar-thumb:hover {
+        background: #f59e0b; /* amber-500 */
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^0.15.0",
+    "idb": "https://aistudiocdn.com/idb@^8.0.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="text-slate-800 dark:text-slate-200">
+    <div id="root"></div>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
